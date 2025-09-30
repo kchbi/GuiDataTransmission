@@ -59,6 +59,15 @@
         { "name": "X2 Step Min->Max", "min": -1.00, "max": 1.00 },
         { "name": "X2 Step Max->Min", "min": -1.00, "max": 1.00 }
       ]
+    },
+    "Potentiometer Calibration": {
+      "firmwareFile": "firmware//",
+      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst",
+"parameters": [
+        { "name": "X1 Min Pos V", "min": -5.00, "max": 0.00 },
+        { "name": "X2 Min Pos V", "min": 0.00, "max": 5.00 }
+      ]
     }
+
   }
 }
