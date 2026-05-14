@@ -2,6 +2,7 @@ import json
 import subprocess
 import os
 import sys
+import threading
 
 # ---------------- PYINSTALLER SAFE PATH ----------------
 def resource_path(relative_path):
@@ -40,48 +41,46 @@ def present_choices(assemblies):
         except ValueError:
             print("Invalid input. Please enter a number.")
 
-def flash_firmware(assembly_config):
-    assembly_name = assembly_config['assemblyName']
-    firmware_relative_path = assembly_config['firmwareFile']
-    flash_command_template = assembly_config['flashCommand']
-
-    firmware_abs_path = resource_path(firmware_relative_path)
-
-    if not os.path.exists(firmware_abs_path):
-        print("\n--- FAILURE ---")
-        print(f"Firmware file not found at: {firmware_abs_path}")
-        return False
-
-    command_to_run = flash_command_template.format(
-        firmware_path=f'"{firmware_abs_path}"'
+def flash_firmware(self):
+    firmware = resource_path(self.assembly_config['firmwareFile'])
+    cmd = self.assembly_config['flashCommand'].replace(
+        "{firmware_path}", f'"{firmware}"'
     )
 
-    print("\n---------------------------------------------------")
-    print(f"Selected Assembly: {assembly_name}")
-    print(f"Firmware: {firmware_relative_path}")
-    print(f"Executing command: {command_to_run}")
-    print("---------------------------------------------------")
-    print("Flashing in progress... please wait.")
+    def log(message):
+        self.root.after(0, lambda m=message: self.log_to_monitor(m + "\n"))
 
-    result = subprocess.run(
-        command_to_run,
-        shell=True,
-        capture_output=True,
-        text=True,
-        encoding="latin-1"
-    )
+    def run():
+        log("---------------------------------------------------")
+        log(f"Flashing '{self.assembly_name}'...")
+        log(f"Firmware: {self.assembly_config['firmwareFile']}")
+        log(f"Executing: {cmd}")
+        log("---------------------------------------------------")
+        log("Flashing in progress... please wait.")
 
-    if result.returncode == 0:
-        print("\n--- SUCCESS ---")
-        print("Firmware flashed successfully.")
-        print("Programmer Output:\n", result.stdout)
-        return True
-    else:
-        print("\n--- FAILURE ---")
-        print(f"An error occurred (return code: {result.returncode}).")
-        print("Standard Output:\n", result.stdout)
-        print("Error Output:\n", result.stderr)
-        return False
+        result = subprocess.run(
+            cmd,
+            shell=True,
+            capture_output=True,
+            text=True,
+            encoding="latin-1"
+        )
+
+        if result.stdout:
+            log("\n--- Programmer Output ---")
+            log(result.stdout)
+        if result.stderr:
+            log("\n--- Programmer Errors ---")
+            log(result.stderr)
+
+        if result.returncode == 0:
+            log("\n--- SUCCESS ---")
+            log("Firmware flashed successfully.")
+        else:
+            log("\n--- FAILURE ---")
+            log(f"An error occurred (return code: {result.returncode}).")
+
+    threading.Thread(target=run, daemon=True).start()
 
 # ---------------- MAIN ----------------
 if __name__ == "__main__":

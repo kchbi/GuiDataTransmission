@@ -1,38 +1,38 @@
 {
   "assemblies": {
-    "Matching Network": {
+    "853-01530-103": {
       "firmwareFile": "firmware/Matching_Network/Matching_Network.hex",
-      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst",
+      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
       "parameters": [
-        { "name": "X1 Time Min->Max", "min": 0.00, "max": 0.73 },
+        { "name": "X1 Time Min->Max", "min": 0.00, "max": 0.78 },
         { "name": "X1 Time Max->Min", "min": 0.00, "max": 0.73 },
-        { "name": "X2 Time Min->Max", "min": 0.00, "max": 0.78 },
+        { "name": "X2 Time Min->Max", "min": 0.00, "max": 0.73 },
         { "name": "X2 Time Max->Min", "min": 0.00, "max": 0.73 },
-        { "name": "X1 +15V I Min->Max", "min": 0.00, "max": 0.12 },
+        { "name": "X1 +15V I Min->Max", "min": 0.00, "max": 0.30 },
         { "name": "X1 -15V I Min->Max", "min": 0.00, "max": 0.06 },
         { "name": "X1 +24V I Min->Max", "min": 0.00, "max": 0.35 },
-        { "name": "X1 +15V I Max->Min", "min": 0.00, "max": 0.12 },
+        { "name": "X1 +15V I Max->Min", "min": 0.00, "max": 0.30 },
         { "name": "X1 -15V I Max->Min", "min": 0.00, "max": 0.06 },
         { "name": "X1 +24V I Max->Min", "min": 0.00, "max": 0.35 },
-        { "name": "X2 +15V I Min->Max", "min": 0.00, "max": 0.12 },
+        { "name": "X2 +15V I Min->Max", "min": 0.00, "max": 0.30 },
         { "name": "X2 -15V I Min->Max", "min": 0.00, "max": 0.06 },
         { "name": "X2 +24V I Min->Max", "min": 0.00, "max": 0.40 },
-        { "name": "X2 +15V I Max->Min", "min": 0.00, "max": 0.12 },
+        { "name": "X2 +15V I Max->Min", "min": 0.00, "max": 0.30 },
         { "name": "X2 -15V I Max->Min", "min": 0.00, "max": 0.06 },
         { "name": "X2 +24V I Max->Min", "min": 0.00, "max": 0.40 },
-        { "name": "X1 Min Pos V", "min": 0.90, "max": 1.20 },
-        { "name": "X1 Max Pos V", "min": 3.50, "max": 4.00 },
-        { "name": "X2 Min Pos V", "min": 0.90, "max": 1.20 },
-        { "name": "X2 Max Pos V", "min": 3.50, "max": 4.00 },
-        { "name": "X1 Lag Min->Max", "min": -0.20, "max": 0.25 },
-        { "name": "X1 Lag Max->Min", "min": -0.20, "max": 0.25 },
-        { "name": "X2 Lag Min->Max", "min": -0.20, "max": 0.25 },
-        { "name": "X2 Lag Max->Min", "min": -0.20, "max": 0.25 }
+        { "name": "X1 Min Pos V", "min": 0.83, "max": 1.20 },
+        { "name": "X1 Max Pos V", "min": 3.7, "max": 4.3 },
+        { "name": "X2 Min Pos V", "min": 0.83, "max": 1.20 },
+        { "name": "X2 Max Pos V", "min": 3.7, "max": 4.3 },
+        { "name": "X1 Lag Min->Max", "min": -0.25, "max": 0.25 },
+        { "name": "X1 Lag Max->Min", "min": -0.25, "max": 0.25 },
+        { "name": "X2 Lag Min->Max", "min": -0.25, "max": 0.25 },
+        { "name": "X2 Lag Max->Min", "min": -0.25, "max": 0.25 }
       ]
     },
     "Upper Match": {
       "firmwareFile": "firmware/OLED/OLED.hex",
-      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst",
+      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
       "parameters": [
         { "name": "X1 Time Min->Max", "min": 0.00, "max": 4.00 },
         { "name": "X1 Time Max->Min", "min": 0.00, "max": 4.00 },
@@ -60,21 +60,178 @@
         { "name": "X2 Step Max->Min", "min": -1.00, "max": 1.00 }
       ]
     },
-    "Potentiometer Calbration": {
+    "510-025903-001": {
       "firmwareFile": "firmware/PotentioMeterCalibration/PotentioMeterCalibration.hex",
-      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst",
+      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
       "parameters": [
-        { "name": "X1 Pos V", "min": 1, "max": 4.00 },
-        { "name": "X2 Pos V", "min": 1, "max": 4.00 }
+        { "name": "X1 Min Pos V", "min": 0.90, "max": 1.20 },
+        { "name": "X1 Max Pos V", "min": 3.50, "max": 4.00 },
+        { "name": "X2 Min Pos V", "min": 0.90, "max": 1.20 },
+        { "name": "X2 Max Pos V", "min": 3.50, "max": 4.00 }
       ]
     },
-    "Relay Matching Network": {
+    "510-025903-002": {
       "firmwareFile": "firmware/PotentioMeterCalibration/PotentioMeterCalibration.hex",
-      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst",
+      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
       "parameters": [
-        { "name": "X1 Pos V", "min": 1, "max": 4.00 },
-        { "name": "X2 Pos V", "min": 1, "max": 4.00 }
+        { "name": "X1 Min Pos V", "min": 0.90, "max": 1.20 },
+        { "name": "X1 Max Pos V", "min": 9.50, "max": 10.50 },
+        { "name": "X2 Min Pos V", "min": 0.90, "max": 1.20 },
+        { "name": "X2 Max Pos V", "min": 9.50, "max": 10.50 }
       ]
+    },
+    "853-025903-001 & 853-025902-101": {
+      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/RelayMatching_Network.hex",
+      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
+      "parameters": [
+        { "name": "X1 Time Min->Max", "min": 0.00, "max": 3.200 },
+        { "name": "X1 Time Max->Min", "min": 0.00, "max": 3.200 },
+        { "name": "X2 Time Min->Max", "min": 0.00, "max": 3.200 },
+        { "name": "X2 Time Max->Min", "min": 0.00, "max": 3.200 },
+        { "name": "X1 +15V I Min->Max", "min": 0.00, "max": 0.20 },
+        { "name": "X1 -15V I Min->Max", "min": 0.00, "max": 0.15 },
+        { "name": "X1 +24V I Min->Max", "min": 0.00, "max": 0.650 },
+        { "name": "X1 +15V I Max->Min", "min": 0.00, "max": 0.20 },
+        { "name": "X1 -15V I Max->Min", "min": 0.00, "max": 0.15 },
+        { "name": "X1 +24V I Max->Min", "min": 0.00, "max": 0.650 },
+        { "name": "X2 +15V I Min->Max", "min": 0.00, "max": 0.20 },
+        { "name": "X2 -15V I Min->Max", "min": 0.00, "max": 0.15 },
+        { "name": "X2 +24V I Min->Max", "min": 0.00, "max": 0.650 },
+        { "name": "X2 +15V I Max->Min", "min": 0.00, "max": 0.20 },
+        { "name": "X2 -15V I Max->Min", "min": 0.00, "max": 0.15 },
+        { "name": "X2 +24V I Max->Min", "min": 0.00, "max": 0.650 },
+        { "name": "X1 Min Pos V", "min": 0.150, "max": 0.400 },
+        { "name": "X1 Max Pos V", "min": 9.00, "max": 10.50 },     
+        { "name": "X2 Min Pos V", "min": 0.150, "max": 0.400 },
+        { "name": "X2 Max Pos V", "min": 9.00, "max": 10.50 },
+        { "name": "X1 Lag Min->Max", "min": -0.20, "max": 0.25 },
+        { "name": "X1 Lag Max->Min", "min": -0.20, "max": 0.25 },
+        { "name": "X2 Lag Min->Max", "min": -0.20, "max": 0.25 },
+        { "name": "X2 Lag Max->Min", "min": -0.20, "max": 0.25 }
+      ]
+    }, 
+    "853-032190-108": {
+      "firmwareFile": "firmware/RF_UPR_MATCH/RF_UPR_MATCH.hex",
+      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
+      "parameters": [
+    { "name": "X1 Time Min->Max", "min": 0, "max": 4.900 },
+    { "name": "X1 Time Max->Min", "min": 0, "max": 5.657 },
+    { "name": "X2 Time Min->Max", "min": 0, "max": 5.962 },
+    { "name": "X2 Time Max->Min", "min": 0, "max": 4.804 },
+
+    { "name": "X1 +15V I Min->Max", "min": 0, "max": 0.115 },
+    { "name": "X1 -15V I Min->Max", "min": 0, "max": 0.065 },
+    { "name": "X1 +24V I Min->Max", "min": 0, "max": 0.150 },
+
+    { "name": "X1 +15V I Max->Min", "min": 0, "max": 0.115 },
+    { "name": "X1 -15V I Max->Min", "min": 0, "max": 0.065 },
+    { "name": "X1 +24V I Max->Min", "min": 0, "max": 0.150 },
+
+    { "name": "X2 +15V I Min->Max", "min": 0, "max": 0.115 },
+    { "name": "X2 -15V I Min->Max", "min": 0, "max": 0.065 },
+    { "name": "X2 +24V I Min->Max", "min": 0, "max": 0.150 },
+
+    { "name": "X2 +15V I Max->Min", "min": 0, "max": 0.115 },
+    { "name": "X2 -15V I Max->Min", "min": 0, "max": 0.065 },
+    { "name": "X2 +24V I Max->Min", "min": 0, "max": 0.150 },
+
+    { "name": "X1 Min Pos V", "min": 0.97, "max": 1.15 },
+    { "name": "X1 Max Pos V", "min": 9.60, "max": 10.00 },
+    { "name": "X2 Min Pos V", "min": 0.97, "max": 1.15 },
+    { "name": "X2 Max Pos V", "min": 9.60, "max": 10.00 },
+
+    { "name": "X1 Lag Min->Max", "min": -0.30, "max": 0.30 },
+    { "name": "X1 Lag Max->Min", "min": -0.30, "max": 0.30 },
+    { "name": "X2 Lag Min->Max", "min": -0.30, "max": 0.30 },
+    { "name": "X2 Lag Max->Min", "min": -0.30, "max": 0.30 }
+  ]
+    },
+      "853-012123-001": {
+      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/RelayMatching_Network.hex",
+      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
+      "parameters": [
+  { "name": "Combinatons", "min": 16, "max": 16 },
+
+  { "name": "Mask 1", "min": 1, "max": 1 },
+  { "name": "Mask 2", "min": 2, "max": 2 },
+  { "name": "Mask 3", "min": 5, "max": 5 },
+  { "name": "Mask 4", "min": 6, "max": 6 },
+  { "name": "Mask 5", "min": 9, "max": 9 },
+  { "name": "Mask 6", "min": 10, "max": 10 },
+  { "name": "Mask 7", "min": 13, "max": 13 },
+  { "name": "Mask 8", "min": 14, "max": 14 },
+  { "name": "Mask 9", "min": 17, "max": 17 },
+  { "name": "Mask 10", "min": 18, "max": 18 },
+  { "name": "Mask 11", "min": 21, "max": 21 },
+  { "name": "Mask 12", "min": 22, "max": 22 },
+  { "name": "Mask 13", "min": 25, "max": 25 },
+  { "name": "Mask 14", "min": 26, "max": 26 },
+  { "name": "Mask 15", "min": 29, "max": 29 },
+  { "name": "Mask 16", "min": 30, "max": 30 },
+  {"name": "Pulses for M1", "min": 23809, "max": 24290}
+]
+    }, 
+    "853-130027-001": {
+      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/RelayMatching_Network.hex",
+      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
+      "parameters": [
+  { "name": "Pulses for M1", "min": 6227, "max": 6503}
+]
+    },
+    "853-015130-103": {
+      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/RelayMatching_Network.hex",
+      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
+      "parameters": [
+    { "name": "X1 Time Min->Max", "min": 0, "max": 4.762 },
+    { "name": "X1 Time Max->Min", "min": 0, "max": 5.657 },
+    { "name": "X2 Time Min->Max", "min": 0, "max": 5.962 },
+    { "name": "X2 Time Max->Min", "min": 0, "max": 4.804 },
+
+    { "name": "X1 +15V I Min->Max", "min": 0, "max": 0.150 },
+    { "name": "X1 -15V I Min->Max", "min": 0, "max": 0.065 },
+    { "name": "X1 +24V I Min->Max", "min": 0, "max": 0.2 },
+
+    { "name": "X1 +15V I Max->Min", "min": 0, "max": 0.150 },
+    { "name": "X1 -15V I Max->Min", "min": 0, "max": 0.065 },
+    { "name": "X1 +24V I Max->Min", "min": 0, "max": 0.2 },
+
+    { "name": "X2 +15V I Min->Max", "min": 0, "max": 0.150 },
+    { "name": "X2 -15V I Min->Max", "min": 0, "max": 0.065 },
+    { "name": "X2 +24V I Min->Max", "min": 0, "max": 0.2 },
+
+    { "name": "X2 +15V I Max->Min", "min": 0, "max": 0.150 },
+    { "name": "X2 -15V I Max->Min", "min": 0, "max": 0.065 },
+    { "name": "X2 +24V I Max->Min", "min": 0, "max": 0.2 },
+
+    { "name": "X1 Min Pos V", "min": 0.8, "max": 1.0 },
+    { "name": "X1 Max Pos V", "min": 4.00, "max": 4.20 },
+    { "name": "X2 Min Pos V", "min": 0.8, "max": 1.00 },
+    { "name": "X2 Max Pos V", "min": 4.00, "max": 4.20 },
+
+    { "name": "X1 Lag Min->Max", "min": -0.30, "max": 0.30 },
+    { "name": "X1 Lag Max->Min", "min": -0.30, "max": 0.30 },
+    { "name": "X2 Lag Min->Max", "min": -0.30, "max": 0.30 },
+    { "name": "X2 Lag Max->Min", "min": -0.30, "max": 0.30 }
+  ]
+    },
+        "853-12500-002": {
+      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/RelayMatching_Network.hex",
+      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
+      "parameters": [
+  { "name": "Pulses for M1", "min": 11190, "max": 11650}
+]
+    }, "OPTICAL SENSOR": {
+      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/RelayMatching_Network.hex",
+      "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
+      "parameters": [
+  { "name": "SENSOR_1", "min": 0, "max": 1},
+  { "name": "SENSOR_2", "min": 0, "max": 1},
+  { "name": "SENSOR_3", "min": 0, "max": 1},
+  { "name": "SENSOR_4", "min": 0, "max": 1},
+  { "name": "SENSOR_5", "min": 0, "max": 1},
+  { "name": "SENSOR_6", "min": 0, "max": 1}
+]
     }
+
   }
 }

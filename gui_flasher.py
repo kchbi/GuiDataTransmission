@@ -1,3 +1,4 @@
+from email.mime import message
 import tkinter as tk
 from tkinter import ttk, scrolledtext
 import json
@@ -27,9 +28,8 @@ def load_config():
         return [{'assemblyName': f"ERROR: Invalid JSON in '{CONFIG_FILE}'."}]
 
 def flash_firmware(assembly_config, log_widget):
-    def log(message):
-        log_widget.insert(tk.END, message + '\n')
-        log_widget.see(tk.END)
+    def log(message):   
+        log_widget.after(0, lambda m=message: (log_widget.insert(tk.END, m + '\n'), log_widget.see(tk.END)))
 
     assembly_name = assembly_config['assemblyName']
     firmware_relative_path = assembly_config['firmwareFile']
