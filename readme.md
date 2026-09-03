@@ -40,3 +40,6 @@ After completing the setup, you are ready to run the analyzer.
     *   Serial Number for Assemblies 
     *   Assembly for Part Number
     *   
+
+4 **How to make a .exe file:** 
+    
