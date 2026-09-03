@@ -1,13 +1,23 @@
 import json
 import subprocess
 import os
+import sys
+import threading
 
-CONFIG_FILE = 'config.json'
+# ---------------- PYINSTALLER SAFE PATH ----------------
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
+
+# ---------------- CONFIG ----------------
+CONFIG_FILE = "config.json"
 
 def load_config():
-    """Loads the configuration from the JSON file."""
     try:
-        with open(CONFIG_FILE, 'r') as f:
+        with open(resource_path(CONFIG_FILE), "r") as f:
             return json.load(f)
     except FileNotFoundError:
         print(f"ERROR: Configuration file '{CONFIG_FILE}' not found.")
@@ -17,69 +27,65 @@ def load_config():
         return None
 
 def present_choices(assemblies):
-    """Prints the available assemblies and returns the user's choice."""
     print("Please select the assembly to test:")
     for i, assembly in enumerate(assemblies):
         print(f"  {i + 1}: {assembly['assemblyName']}")
-    
+
     while True:
         try:
             choice = int(input("Enter choice number: "))
             if 1 <= choice <= len(assemblies):
-                return choice - 1  # Return the 0-based index
+                return choice - 1
             else:
                 print("Invalid choice. Please try again.")
         except ValueError:
             print("Invalid input. Please enter a number.")
 
-def flash_firmware(assembly_config):
-    """Constructs and executes the flash command for the selected assembly."""
-    assembly_name = assembly_config['assemblyName']
-    firmware_relative_path = assembly_config['firmwareFile']
-    flash_command_template = assembly_config['flashCommand']
+def flash_firmware(self):
+    firmware = resource_path(self.assembly_config['firmwareFile'])
+    cmd = self.assembly_config['flashCommand'].replace(
+        "{firmware_path}", f'"{firmware}"'
+    )
 
-    # Get the absolute path to the firmware file
-    firmware_abs_path = os.path.abspath(firmware_relative_path)
+    def log(message):
+        self.root.after(0, lambda m=message: self.log_to_monitor(m + "\n"))
 
-    if not os.path.exists(firmware_abs_path):
-        print(f"\n--- FAILURE ---")
-        print(f"Firmware file not found at: {firmware_abs_path}")
-        return False
+    def run():
+        log("---------------------------------------------------")
+        log(f"Flashing '{self.assembly_name}'...")
+        log(f"Firmware: {self.assembly_config['firmwareFile']}")
+        log(f"Executing: {cmd}")
+        log("---------------------------------------------------")
+        log("Flashing in progress... please wait.")
 
-    # Replace the placeholder with the actual firmware path
-    command_to_run = flash_command_template.format(firmware_path=f'"{firmware_abs_path}"') # Add quotes for paths with spaces
+        result = subprocess.run(
+            cmd,
+            shell=True,
+            capture_output=True,
+            text=True,
+            encoding="latin-1"
+        )
 
-    print(f"\n---------------------------------------------------")
-    print(f"Selected Assembly: {assembly_name}")
-    print(f"Firmware: {firmware_relative_path}")
-    print(f"Executing command: {command_to_run}")
-    print(f"---------------------------------------------------")
-    print("Flashing in progress... please wait.")
+        if result.stdout:
+            log("\n--- Programmer Output ---")
+            log(result.stdout)
+        if result.stderr:
+            log("\n--- Programmer Errors ---")
+            log(result.stderr)
 
-    # Execute the command
-    # shell=True is used for simplicity, but be careful if commands could be malicious
-    # For production, it's safer to split the command into a list of arguments
-    # NEW LINE (The Fix):
-    result = subprocess.run(command_to_run, shell=True, capture_output=True, text=True, encoding='latin-1')
+        if result.returncode == 0:
+            log("\n--- SUCCESS ---")
+            log("Firmware flashed successfully.")
+        else:
+            log("\n--- FAILURE ---")
+            log(f"An error occurred (return code: {result.returncode}).")
 
-    # Check the result
-    if result.returncode == 0:
-        print("\n--- SUCCESS ---")
-        print("Firmware flashed successfully.")
-        print("Programmer Output:\n", result.stdout)
-        return True
-    else:
-        print("\n--- FAILURE ---")
-        print(f"An error occurred (return code: {result.returncode}).")
-        print("Standard Output:\n", result.stdout)
-        print("Error Output:\n", result.stderr)
-        return False
+    threading.Thread(target=run, daemon=True).start()
 
-
-# --- Main Execution ---
+# ---------------- MAIN ----------------
 if __name__ == "__main__":
     assemblies = load_config()
-    
+
     if assemblies:
         selected_index = present_choices(assemblies)
         selected_assembly = assemblies[selected_index]
