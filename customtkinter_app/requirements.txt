@@ -1,0 +1,15 @@
+# Modern UI Framework
+customtkinter>=6.0.0
+darkdetect>=0.8.0
+
+# Image handling for CustomTkinter GUI
+Pillow>=9.0
+
+# Serial port communication
+pyserial>=3.5
+
+# Report Generation in Excel
+openpyxl
+
+# Report Generation in PDF Form
+reportlab
