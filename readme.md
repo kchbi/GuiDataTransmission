@@ -1,45 +1,102 @@
-# Match Network Analyzer
+# Semiconductor Testing System (TestSystem)
 
-This application allows for testing and flashing various matching network assemblies.
+This repository contains tools for testing and flashing various semiconductor matching network assemblies.
+
+---
+
+## Workspace Structure
+
+The project is organized into two independent client applications that share a single canonical source of truth for configurations, firmware binaries, and brand assets:
+
+```text
+TestSystem/
+├── config.json               # Canonical configuration for all 12 assemblies
+├── firmware/                 # Canonical firmware hex binaries
+├── logo.ico                  # High-resolution multi-frame app icon
+├── logo_dark.png             # Theme-adaptive dark logo asset
+├── logo_light.png            # Theme-adaptive light logo asset
+├── OrbitandSkyline.jpg       # Splash screen branding asset
+├── requirements.txt          # Root Python dependencies
+├── LOGIC_EXPLANATION.md      # Deep-dive architecture and UART protocol documentation
+│
+├── current_app/              # Original Classic Tkinter Application
+│   ├── main.py               # Splash screen and launcher
+│   ├── selection_window.py   # Searchable assembly selection dialog
+│   ├── test_dashboard.py     # Main testing dashboard and Excel export
+│   ├── gui_flasher.py        # STM32 flashing helper
+│   ├── test_station.py       # Console flashing & test runner
+│   ├── main.spec             # PyInstaller spec for current_app
+│   └── GuiDataTransmission.spec
+│
+└── customtkinter_app/        # Modern CustomTkinter Application ("AssemblyCheck Pro")
+    ├── main.py               # Splash screen and launcher
+    ├── dashboard.py          # Unified modern dashboard with dark/light themes & search
+    ├── main.spec             # PyInstaller spec for AssemblyCheck Pro
+    └── README.md             # CustomTkinter app documentation
+```
+
+---
 
 ## Prerequisites
 
-Before you begin, you must install the following software on your Windows machine:
+1. **Python 3.10+**: Ensure Python is installed with the **"Add Python to PATH"** option checked.
+2. **STM32CubeProgrammer**: Required for firmware flashing via ST-LINK or USB.
+   - Download from [STMicroelectronics official website](https://www.st.com/en/development-tools/stm32cubeprog.html).
 
-1.  **Python 3.x:** If you do not have Python, download it from [python.org](https://www.python.org/downloads/). During installation, make sure to check the box that says **"Add Python to PATH"**.
+---
 
-2.  **STM32CubeProgrammer:** This software is required for flashing firmware to the hardware.
-    *   Download it directly from the [STMicroelectronics official website](https://www.st.com/en/development-tools/stm32cubeprog.html).
-    *   Run the installer and follow the on-screen instructions. Please use the default installation location.
+## Installation
 
-## Setup Instructions
+Install required Python dependencies from the root directory:
 
-Once the prerequisites are installed, you need to configure your system to recognize the flashing tool. We have provided a script to do this automatically.
+```bash
+pip install -r requirements.txt
+```
 
-1.  **Run the Environment Setup Script:**
-    *   Navigate to the application folder.
-    *   Double-click the `setup_env.py` file.
-    *   A Windows security prompt (UAC) will appear asking for permission. You **must click "Yes"** for the script to work.
-    *   A black console window will appear, show its progress, and inform you when it's complete. You can then press Enter to close it.
+*(For `customtkinter_app`, run `pip install customtkinter` if not already installed).*
 
-    *This step only needs to be done once.*
+---
 
-## Running the Application
+## Running the Applications
 
-After completing the setup, you are ready to run the analyzer.
+### Option A: Classic Tkinter Application (`current_app`)
+```bash
+python current_app/main.py
+```
+*Or navigate into `current_app` and run:*
+```bash
+cd current_app
+python main.py
+```
 
-1.  **Install Python Dependencies:**
-    *   Open a Command Prompt or PowerShell.
-    *   Navigate to the application folder.
-    *   Run the command: `pip install -r requirements.txt`
+### Option B: Modern CustomTkinter Application (`customtkinter_app`)
+```bash
+python customtkinter_app/main.py
+```
+*Or navigate into `customtkinter_app` and run:*
+```bash
+cd customtkinter_app
+python main.py
+```
 
-2.  **Launch the Program:**
-    *   In the same application folder, double-click `main.py` or run the command: `python main.py`
+---
 
-3  **Changes Required:** 
-    *   Serial Number for Assemblies 
-    *   Assembly for Part Number
-    *   
+## Building Standalone Executables (.exe)
 
-4 **How to make a .exe file:** 
-    
+Both applications include an automated `build.py` script that verifies PyInstaller, bundles the shared `config.json` and `firmware/` directory, and generates a standalone Windows `.exe`:
+
+- **Build Modern App (`AssemblyCheck Pro`)** [Recommended]:
+  ```bash
+  cd customtkinter_app
+  python build.py
+  ```
+  Output executable: `customtkinter_app/dist/AssemblyCheckPro.exe`
+
+- **Build Classic App (`Match Network Analyzer`)**:
+  ```bash
+  cd current_app
+  python build.py
+  ```
+  Output executable: `current_app/dist/main.exe`
+
+*(You can also double-click `build.py` directly in Windows File Explorer).*
