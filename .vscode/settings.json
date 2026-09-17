@@ -1,5 +1,16 @@
 {
   "files.associations": {
     "*.spec": "python"
-  }
+  },
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/.venv/Lib/site-packages",
+    "${workspaceFolder}/current_app",
+    "${workspaceFolder}/customtkinter_app"
+  ],
+  "python.autoComplete.extraPaths": [
+    "${workspaceFolder}/.venv/Lib/site-packages",
+    "${workspaceFolder}/current_app",
+    "${workspaceFolder}/customtkinter_app"
+  ]
 }

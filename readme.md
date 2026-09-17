@@ -10,6 +10,8 @@ The project is organized into two independent client applications that share a s
 
 ```text
 TestSystem/
+├── .venv/                    # Local Python virtual environment (ignored by Git)
+├── .vscode/                  # Workspace IDE configuration & interpreter paths
 ├── config.json               # Canonical configuration for all 12 assemblies
 ├── firmware/                 # Canonical firmware hex binaries
 ├── logo.ico                  # High-resolution multi-frame app icon
@@ -45,38 +47,69 @@ TestSystem/
 
 ---
 
-## Installation
+## Installation & Environment Setup
 
-Install required Python dependencies from the root directory:
+> [!NOTE]
+> The `.venv` (virtual environment) folder is intentionally excluded from Git via `.gitignore`. Virtual environments contain machine-specific binaries and local absolute paths, so each developer or machine creates their own local `.venv` using the steps below.
 
-```bash
-pip install -r requirements.txt
+### 1. Create a Dedicated Virtual Environment
+
+Open PowerShell or Command Prompt in the repository root (`C:\GuiDataTransmission`) and run:
+
+```powershell
+python -m venv .venv
 ```
 
-*(For `customtkinter_app`, run `pip install customtkinter` if not already installed).*
+### 2. Activate the Virtual Environment
+
+- **Windows PowerShell**:
+  ```powershell
+  .\.venv\Scripts\Activate.ps1
+  ```
+  *(If PowerShell displays a security error stating script execution is disabled, run: `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force`, then run the activation script again).*
+
+- **Windows Command Prompt (cmd)**:
+  ```cmd
+  .venv\Scripts\activate.bat
+  ```
+
+- **Linux / macOS**:
+  ```bash
+  source .venv/bin/activate
+  ```
+
+Once activated, your terminal prompt will display `(.venv)` on the left.
+
+### 3. Install Dependencies
+
+Install all dependencies required for both applications:
+
+```powershell
+pip install -r customtkinter_app/requirements.txt
+```
 
 ---
 
 ## Running the Applications
 
-### Option A: Classic Tkinter Application (`current_app`)
-```bash
-python current_app/main.py
-```
-*Or navigate into `current_app` and run:*
-```bash
-cd current_app
-python main.py
-```
-
-### Option B: Modern CustomTkinter Application (`customtkinter_app`)
-```bash
+### Option A: Modern CustomTkinter Application (`customtkinter_app`) [Recommended]
+With `.venv` activated:
+```powershell
 python customtkinter_app/main.py
 ```
-*Or navigate into `customtkinter_app` and run:*
-```bash
-cd customtkinter_app
-python main.py
+*Or directly without activating:*
+```powershell
+& .\.venv\Scripts\python.exe customtkinter_app\main.py
+```
+
+### Option B: Classic Tkinter Application (`current_app`)
+With `.venv` activated:
+```powershell
+python current_app/main.py
+```
+*Or directly without activating:*
+```powershell
+& .\.venv\Scripts\python.exe current_app\main.py
 ```
 
 ---
