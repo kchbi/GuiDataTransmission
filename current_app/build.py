@@ -23,8 +23,10 @@ EXE_FILE = DIST_DIR / "main.exe"
 def check_and_install_pyinstaller():
     """Ensure PyInstaller is installed."""
     try:
-        import PyInstaller
-        print(f"[INFO] PyInstaller version {PyInstaller.__version__} detected.")
+        import importlib
+        pyinstaller = importlib.import_module("PyInstaller")
+        version = getattr(pyinstaller, "__version__", "detected")
+        print(f"[INFO] PyInstaller version {version} detected.")
     except ImportError:
         print("[WARN] PyInstaller is not installed. Installing now via pip...")
         try:

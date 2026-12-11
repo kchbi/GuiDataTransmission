@@ -305,7 +305,7 @@
       ]
     },
     "853-025903-001 & 853-025902-101": {
-      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/RelayMatching_Network.hex",
+      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/BASE_PLATE_FINAL.hex",
       "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
       "parameters": [
         {
@@ -431,7 +431,7 @@
       ]
     },
     "853-025903-001&853-025902-101DIP": {
-      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/RelayMatching_Network.hex",
+      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/BASE_PLATE_FINAL.hex",
       "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
       "parameters": [
         {
@@ -557,7 +557,7 @@
       ]
     },
     "853-032190-108": {
-      "firmwareFile": "firmware/RF_UPR_MATCH/RF_UPR_MATCH.hex",
+      "firmwareFile": "firmware/853-032190-108/RF_UPR_MTCH_FINAL.hex",
       "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
       "parameters": [
         {
@@ -642,7 +642,7 @@
         },
         {
           "name": "X1 Min Pos V",
-          "min": 0.60,
+          "min": 0.50,
           "max": 0.90
         },
         {
@@ -652,7 +652,7 @@
         },
         {
           "name": "X2 Min Pos V",
-          "min": 0.60,
+          "min": 0.50,
           "max": 0.90
         },
         {
@@ -683,7 +683,7 @@
       ]
     },
     "853-012123-001": {
-      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/RelayMatching_Network.hex",
+      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/BASE_PLATE_FINAL.hex",
       "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
       "parameters": [
         {
@@ -779,7 +779,7 @@
       ]
     },
     "853-130027-001": {
-      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/RelayMatching_Network.hex",
+      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/BASE_PLATE_FINAL.hex",
       "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
       "parameters": [
         {
@@ -790,7 +790,7 @@
       ]
     },
     "853-015130-103": {
-      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/RelayMatching_Network.hex",
+      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/BASE_PLATE_FINAL.hex",
       "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
       "parameters": [
         {
@@ -916,7 +916,7 @@
       ]
     },
     "853-12500-002": {
-      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/RelayMatching_Network.hex",
+      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/BASE_PLATE_FINAL.hex",
       "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
       "parameters": [
         {
@@ -927,7 +927,7 @@
       ]
     },
     "OPTICAL SENSOR": {
-      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/RelayMatching_Network.hex",
+      "firmwareFile": "firmware/853-025903-001 & 853-025902-101/BASE_PLATE_FINAL.hex",
       "flashCommand": "STM32_Programmer_CLI.exe -c port=SWD -d {firmware_path} -v -hardRst -s",
       "parameters": [
         {

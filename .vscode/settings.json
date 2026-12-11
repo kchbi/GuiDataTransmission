@@ -2,7 +2,7 @@
   "files.associations": {
     "*.spec": "python"
   },
-  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
   "python.analysis.extraPaths": [
     "${workspaceFolder}/.venv/Lib/site-packages",
     "${workspaceFolder}/current_app",

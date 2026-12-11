@@ -14,8 +14,9 @@ from PIL import Image, ImageTk
 from selection_window import SelectionWindow
 
 def resource_path(relative_path):
-    if hasattr(sys, '_MEIPASS'):
-        return os.path.join(sys._MEIPASS, relative_path)
+    meipass = getattr(sys, '_MEIPASS', None)
+    if meipass is not None:
+        return os.path.join(meipass, relative_path)
     root_candidate = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", relative_path))
     if os.path.exists(root_candidate):
         return root_candidate

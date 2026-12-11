@@ -9,5 +9,11 @@ pyserial>=3.5,<4.0
 openpyxl 
 
 # Report Generation in PDF Form
+reportlab
 
-reportlab 
+# Packaging / Executable Build
+pyinstaller
+
+# Type stubs for IDE static analysis
+types-pyserial
+types-openpyxl

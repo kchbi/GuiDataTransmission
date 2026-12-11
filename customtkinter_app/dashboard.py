@@ -17,6 +17,8 @@ from tkinter import filedialog, messagebox
 # Excel dependency
 try:
     from openpyxl import Workbook
+    from openpyxl.worksheet.worksheet import Worksheet
+    from openpyxl.utils import get_column_letter
     from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 except ImportError:
     print("ERROR: openpyxl not installed. Please run: pip install openpyxl")
@@ -28,8 +30,9 @@ except ImportError:
 # ---------------------------------------------------------------------------
 def resource_path(relative_path):
     """Get absolute path to resource, referencing shared workspace root or PyInstaller bundle."""
-    if hasattr(sys, '_MEIPASS'):
-        return os.path.join(sys._MEIPASS, relative_path)
+    meipass = getattr(sys, '_MEIPASS', None)
+    if meipass is not None:
+        return os.path.join(meipass, relative_path)
 
     # Check shared workspace root first (single source of truth)
     root_candidate = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", relative_path))
@@ -54,7 +57,7 @@ class SearchableAssemblyDialog(ctk.CTkToplevel):
         self.assemblies = assemblies
         self.current_assembly = current_assembly
         self.on_select = on_select
-        self.config = config or {}
+        self.app_config = config or {}
         self.rendered_items = []
 
         # Window settings
@@ -188,7 +191,7 @@ class SearchableAssemblyDialog(ctk.CTkToplevel):
 
         for asm_name in matched:
             is_active = (asm_name == self.current_assembly)
-            params = self.config.get("assemblies", {}).get(asm_name, {}).get("parameters", [])
+            params = self.app_config.get("assemblies", {}).get(asm_name, {}).get("parameters", [])
             param_count = len(params)
 
             item_btn = ctk.CTkButton(
@@ -237,8 +240,8 @@ class ModernMatchNetworkDashboard(ctk.CTk):
 
         # Load Configuration
         self.config_path = config_path or resource_path("config.json")
-        self.config = self.load_config()
-        self.assemblies = list(self.config.get("assemblies", {}).keys())
+        self.app_config = self.load_config()
+        self.assemblies = list(self.app_config.get("assemblies", {}).keys())
 
         if not self.assemblies:
             messagebox.showerror("Configuration Error", "No assemblies found in config.json!")
@@ -246,7 +249,7 @@ class ModernMatchNetworkDashboard(ctk.CTk):
             return
 
         self.current_assembly_name = self.assemblies[0]
-        self.assembly_config = self.config["assemblies"][self.current_assembly_name]
+        self.assembly_config = self.app_config["assemblies"][self.current_assembly_name]
 
         # Serial & Threading State
         self.serial_port = None
@@ -453,7 +456,7 @@ class ModernMatchNetworkDashboard(ctk.CTk):
         corner_card = ctk.CTkFrame(sidebar, corner_radius=10, fg_color=("#ffffff", "#1e293b"), border_width=1, border_color=("#e2e8f0", "#334155"))
         corner_card.pack(fill="x", padx=10, pady=8)
 
-        ctk.CTkLabel(corner_card, text="Corner Motor Positions", font=ctk.CTkFont(family="Segoe UI", size=13, weight="bold")).pack(anchor="w", padx=12, pady=(10, 6))
+        ctk.CTkLabel(corner_card, text="Configurations", font=ctk.CTkFont(family="Segoe UI", size=13, weight="bold")).pack(anchor="w", padx=12, pady=(10, 6))
 
         corner_grid = ctk.CTkFrame(corner_card, fg_color="transparent")
         corner_grid.pack(fill="x", padx=12, pady=(0, 10))
@@ -575,7 +578,8 @@ class ModernMatchNetworkDashboard(ctk.CTk):
 
         self.console_textbox = ctk.CTkTextbox(
             console_card, font=ctk.CTkFont(family="Consolas", size=11),
-            corner_radius=6, fg_color=("#f8fafc", "#0b0f19"), text_color=("#0f172a", "#38bdf8")
+            corner_radius=6, fg_color=("#f8fafc", "#0b0f19"),
+            text_color=("#0f172a", "#38bdf8")  # type: ignore
         )
         self.console_textbox.grid(row=1, column=0, sticky="nsew", padx=12, pady=(0, 10))
 
@@ -689,13 +693,13 @@ class ModernMatchNetworkDashboard(ctk.CTk):
             assemblies=self.assemblies,
             current_assembly=self.current_assembly_name,
             on_select=self.on_assembly_changed,
-            config=self.config
+            config=self.app_config
         )
 
     def on_assembly_changed(self, new_assembly):
         self.current_assembly_name = new_assembly
         self.assembly_btn.configure(text=f"{new_assembly}  🔍 ▾")
-        self.assembly_config = self.config["assemblies"][new_assembly]
+        self.assembly_config = self.app_config["assemblies"][new_assembly]
         self.log_to_console(f"Switched assembly profile to: {new_assembly}")
         self.populate_parameters_table()
 
@@ -913,7 +917,11 @@ class ModernMatchNetworkDashboard(ctk.CTk):
         try:
             wb = Workbook()
             ws = wb.active
-            ws.title = "Test Results"
+            if ws is None:
+                ws = wb.create_sheet("Test Results")
+            else:
+                ws.title = "Test Results"
+            assert isinstance(ws, Worksheet)
 
             # Title Block
             ws.append(["Orbit & Skyline - AssemblyCheck Pro Verification Report"])
@@ -963,9 +971,9 @@ class ModernMatchNetworkDashboard(ctk.CTk):
                     verdict_cell.font = fail_font
 
             # Auto column widths
-            for col in ws.columns:
+            for col_idx, col in enumerate(ws.columns, start=1):
                 max_len = max(len(str(cell.value or "")) for cell in col)
-                col_letter = col[0].column_letter
+                col_letter = get_column_letter(col_idx)
                 ws.column_dimensions[col_letter].width = max(max_len + 4, 12)
 
             wb.save(path)

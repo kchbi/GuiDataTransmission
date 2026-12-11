@@ -13,3 +13,10 @@ openpyxl
 
 # Report Generation in PDF Form
 reportlab
+
+# Packaging / Executable Build
+pyinstaller
+
+# Type stubs for IDE static analysis
+types-pyserial
+types-openpyxl

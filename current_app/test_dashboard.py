@@ -15,6 +15,7 @@ from gui_flasher import resource_path
 # Excel dependency
 try:
     from openpyxl import Workbook
+    from openpyxl.worksheet.worksheet import Worksheet
     from openpyxl.styles import Font
 except ImportError:
     print("ERROR: openpyxl not installed. Run: python -m pip install openpyxl")
@@ -315,6 +316,9 @@ class TestDashboardApp:
 
         wb = Workbook()
         ws = wb.active
+        if ws is None:
+            ws = wb.create_sheet("Test Results")
+        assert isinstance(ws, Worksheet)
         ws.append(["Test Parameter", "Min", "Measured", "Max", "Result"])
         for c in ws[1]:
             c.font = Font(bold=True)
